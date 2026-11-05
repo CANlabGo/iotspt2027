@@ -1,1 +1,377 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IoTSPT 2027 — The 16th International Workshop on Security, Privacy and Trust in IoT and Beyond.">
+  <title>IoTSPT 2027 | ICCCN 2027</title>
+
+  <style>
+    :root {
+      --navy: #102945;
+      --blue: #1766a5;
+      --light: #f3f7fb;
+      --text: #263748;
+      --muted: #617386;
+      --border: #dce5ee;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.75;
+      background: #fff;
+    }
+    a { color: var(--blue); }
+    .container { max-width: 1100px; margin: auto; padding: 0 24px; }
+
+    header {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px #0002;
+    }
+    nav {
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      color: white;
+      font-size: 23px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #e5edf6;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: #85c5ff; }
+
+    .hero {
+      background: linear-gradient(125deg, #102945, #185488);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .eyebrow {
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b4d8f8;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      margin: 15px 0;
+      line-height: 1.15;
+    }
+    .hero h2 {
+      max-width: 820px;
+      margin: 0 auto 25px;
+      font-size: clamp(19px, 3vw, 28px);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .hero p { color: #d6e8f8; }
+    .button {
+      display: inline-block;
+      background: white;
+      color: var(--navy);
+      padding: 11px 25px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 18px;
+    }
+    .button:hover { background: #d9ecff; }
+
+    section { padding: 68px 0; }
+    section:nth-of-type(even) { background: var(--light); }
+    .section-title {
+      font-size: 30px;
+      color: var(--navy);
+      margin: 0 0 26px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--blue);
+      display: inline-block;
+    }
+    p { margin: 0 0 17px; }
+    .lead { font-size: 18px; color: #465d72; }
+
+    .topic-grid, .committee-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .topic, .person, .info-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 18px 22px;
+    }
+    .topic {
+      border-left: 4px solid var(--blue);
+      font-size: 15px;
+    }
+    .info-card { box-shadow: 0 4px 16px #1029450a; }
+    .person h3 { color: var(--navy); margin: 0 0 4px; }
+    .person p { color: var(--muted); margin: 0; }
+
+    .dates { width: 100%; border-collapse: collapse; }
+    .dates td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dates td:last-child { text-align: right; font-weight: 700; }
+    .dates tr:nth-child(even) { background: #f7fafd; }
+
+    .note {
+      padding: 18px 22px;
+      background: #eaf3fc;
+      border-left: 4px solid var(--blue);
+      border-radius: 5px;
+      margin-top: 22px;
+    }
+    .committee-list { columns: 2; padding-left: 20px; }
+    .committee-list li { margin-bottom: 9px; break-inside: avoid; }
+
+    footer {
+      background: var(--navy);
+      color: #dce8f4;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 14px;
+    }
+    footer a { color: #a7d5ff; }
+
+    @media(max-width: 760px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .nav-links { gap: 12px 18px; }
+      .nav-links a { font-size: 13px; }
+      .hero { padding: 65px 20px; }
+      section { padding: 45px 0; }
+      .topic-grid, .committee-grid { grid-template-columns: 1fr; }
+      .committee-list { columns: 1; }
+      .dates td { padding: 12px 8px; font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">IoTSPT 2027</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#topics">Topics</a>
+        <a href="#dates">Dates</a>
+        <a href="#submission">Submission</a>
+        <a href="#committee">Committee</a>
+        <a href="#history">History</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">The 16th International Workshop</div>
+        <h1>IoTSPT 2027</h1>
+        <h2>
+          Security, Privacy and Trust in IoT and Beyond
+        </h2>
+        <p>In conjunction with the 36th International Conference on Computer Communications and Networks (ICCCN 2027)</p>
+        <p><strong>July 12–15, 2027 | Rome, Italy</strong></p>
+        <a class="button" href="#topics">Explore Call for Papers</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About the Workshop</h2>
+        <p class="lead">
+          Welcome to IoTSPT 2027, the 16th edition of the International Workshop on Security, Privacy and Trust.
+        </p>
+        <p>
+          The Internet of Things (IoT) and other connected and intelligent systems have become integral parts of modern communication and computing infrastructures, enabling a wide range of applications. With the rapid proliferation of interconnected devices and the increasing integration of emerging technologies, such as artificial intelligence, large language models, and next-generation wireless communications, these systems are becoming increasingly intelligent, autonomous, and interconnected.
+        </p>
+        <p>
+          However, these advancements also introduce significant challenges in security, privacy, and trust. The heterogeneous nature of these systems, resource constraints, large-scale connectivity, and dynamic operating environments make them particularly vulnerable to sophisticated cyberattacks and privacy threats.
+        </p>
+        <p>
+          These challenges extend beyond traditional IoT applications to broader networked and intelligent systems, including cyber-physical systems, connected and autonomous vehicles, and edge/cloud computing environments. Addressing these challenges requires innovative and interdisciplinary solutions that integrate advances in cybersecurity, communication networks, privacy-preserving computing, and trustworthy AI.
+        </p>
+        <p>
+          IoTSPT 2027 provides an international forum for researchers and practitioners to exchange ideas, present recent advances, and explore emerging challenges and future research directions in securing next-generation connected and intelligent systems.
+        </p>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="container">
+        <h2 class="section-title">Call for Papers</h2>
+        <p>
+          We invite original theoretical, experimental, and work-in-progress research contributions addressing security, privacy, and trust in IoT and other connected and intelligent systems.
+        </p>
+        <p>Topics of interest include, but are not limited to:</p>
+
+        <div class="topic-grid">
+          <div class="topic">Secure and privacy-preserving architectures and protocols</div>
+          <div class="topic">Security and privacy frameworks for IoT and connected systems</div>
+          <div class="topic">Cryptographic approaches for security and privacy</div>
+          <div class="topic">Trust frameworks and management models</div>
+          <div class="topic">Wireless and next-generation network security</div>
+          <div class="topic">Threat modeling and vulnerability analysis</div>
+          <div class="topic">Intrusion, anomaly, and malware detection</div>
+          <div class="topic">AI-driven cybersecurity and trustworthy AI</div>
+          <div class="topic">Security and privacy of LLM-enabled systems</div>
+          <div class="topic">Privacy-preserving edge intelligence and machine learning</div>
+          <div class="topic">Federated learning for security and privacy</div>
+          <div class="topic">Adversarial attacks and defenses in distributed learning</div>
+          <div class="topic">Blockchain and decentralized trust management</div>
+          <div class="topic">Security of connected and autonomous vehicles</div>
+          <div class="topic">Security of cyber-physical and industrial systems</div>
+          <div class="topic">Security and privacy in edge/cloud computing</div>
+          <div class="topic">Security and trust in 5G/6G networks</div>
+          <div class="topic">Explainable and interpretable AI for cybersecurity</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dates">
+      <div class="container">
+        <h2 class="section-title">Important Dates</h2>
+        <div class="info-card">
+          <table class="dates">
+            <tr><td>Paper Submission Deadline</td><td>TBA</td></tr>
+            <tr><td>Notification of Acceptance</td><td>TBA</td></tr>
+            <tr><td>Camera-Ready Deadline</td><td>TBA</td></tr>
+            <tr><td>Workshop Date</td><td>TBA (July 2027)</td></tr>
+          </table>
+        </div>
+        <p style="margin-top:16px;color:var(--muted)">
+          All deadlines and the workshop date will be announced after confirmation.
+        </p>
+      </div>
+    </section>
+
+    <section id="submission">
+      <div class="container">
+        <h2 class="section-title">Submission Guidelines</h2>
+        <p>
+          Authors are invited to submit original and unpublished research papers relevant to the workshop topics.
+        </p>
+        <p>
+          Submitted papers will undergo peer review by the workshop Technical Program Committee, with at least three reviews per paper.
+        </p>
+        <p>
+          Papers must be limited to six pages in the standard double-column, 10-point conference format, following ICCCN 2027 requirements.
+        </p>
+        <p>
+          Accepted papers must be registered and presented in person by an author at the workshop venue to be included in the conference proceedings.
+        </p>
+        <div class="note">
+          <strong>Paper Submission:</strong> The submission system and detailed author instructions will be announced soon.
+        </div>
+        <p style="margin-top:20px">
+          <a href="https://www.icccn.org/ICCCN27/" target="_blank" rel="noopener noreferrer">
+            Visit the ICCCN 2027 website
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section id="committee">
+      <div class="container">
+        <h2 class="section-title">Organizing Committee</h2>
+        <h3>Workshop Program Co-Chairs</h3>
+
+        <div class="committee-grid">
+          <div class="person">
+            <h3>Geethapriya Thamilarasu</h3>
+            <p>University of Washington Bothell, USA</p>
+          </div>
+          <div class="person">
+            <h3>Yili Jiang</h3>
+            <p>Georgia State University, USA</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:40px">Technical Program Committee</h3>
+        <p>
+          The IoTSPT 2027 Technical Program Committee will be announced soon.
+        </p>
+
+        <details>
+          <summary style="cursor:pointer;color:var(--blue);font-weight:600">
+            View the IoTSPT 2026 Technical Program Committee
+          </summary>
+          <ul class="committee-list">
+            <li>Shashank Narain — University of Massachusetts Lowell</li>
+            <li>Jieming Li — Georgia State University</li>
+            <li>Noujoud Nader — Louisiana State University</li>
+            <li>Lavanya Elluri — Texas A&amp;M University–Central Texas</li>
+            <li>Weizhi Meng — Lancaster University</li>
+            <li>Laxima Kandel — Embry-Riddle Aeronautical University</li>
+            <li>Shu Wu — West Anhui University</li>
+            <li>Xin Xing — University of Nebraska Omaha</li>
+            <li>Gautam Srivastava — Brandon University</li>
+            <li>Xian Chen — University of Mississippi</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="container">
+        <h2 class="section-title">Workshop History</h2>
+        <p>
+          IoTSPT 2027 marks the 16th edition of this workshop series, which has been held in conjunction with ICCCN since its inception.
+        </p>
+        <p>
+          Although the workshop title has undergone minor adjustments over the years to reflect emerging technologies and evolving research trends, its core focus on security, privacy, and trust in interconnected systems has remained consistent.
+        </p>
+        <p>
+          Over the past 15 editions, the workshop has provided a dedicated forum for researchers and practitioners to exchange ideas, share research advances, and discuss emerging challenges in these areas.
+        </p>
+        <div class="info-card">
+          <strong>Previous Edition</strong>
+          <p style="margin:8px 0 0">
+            <a href="https://sites.google.com/uw.edu/iotspt2026" target="_blank" rel="noopener noreferrer">
+              IoTSPT 2026 — 15th International Workshop
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>IoTSPT 2027</strong>
+      <p>The 16th International Workshop on Security, Privacy and Trust in IoT and Beyond</p>
+      <p>In conjunction with ICCCN 2027 · Rome, Italy</p>
+      <p>
+        <a href="https://www.icccn.org/ICCCN27/">ICCCN 2027</a>
+        &nbsp; | &nbsp;
+        <a href="https://sites.google.com/uw.edu/iotspt2026">IoTSPT 2026</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
+
